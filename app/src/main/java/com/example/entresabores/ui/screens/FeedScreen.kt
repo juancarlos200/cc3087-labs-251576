@@ -36,7 +36,7 @@ fun FeedScreen(
     var selectedTab by rememberSaveable { mutableStateOf("Para ti") }
 
     // Prueba A: variable local ordinaria
-    var applauseCount = 0
+    var applauseCount by remember { mutableStateOf(0) }
 
     val visibleArticles = articleList.filter { article ->
 
