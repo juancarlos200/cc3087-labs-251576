@@ -1,27 +1,33 @@
 package com.example.entresabores.data
 
-import com.example.entresabores.model.Articulo
+import com.example.entresabores.model.Article
 
-val listaArticulos = listOf(
-    Articulo(
-        autor = "Camila Torres",
-        titulo = "El secreto para que la pasta quede perfecta",
-        extracto = "Pequeños detalles que pueden cambiar por completo el resultado de tu pasta.",
-        minutosLectura = 5,
-        fecha = "8 ago"
+val articleList = listOf(
+    Article(
+        author = "Camila Torres",
+        title = "El secreto para que la pasta quede perfecta",
+        excerpt = "Pequeños detalles que pueden cambiar por completo el resultado de tu pasta.",
+        readingMinutes = 5,
+        date = "8 ago",
+        isAuthorFollowed = true,
+        isFeatured = false
     ),
-    Articulo(
-        autor = "Mateo Ruiz",
-        titulo = "Tres desayunos fáciles para empezar el día",
-        extracto = "Ideas rápidas y sencillas para preparar algo rico sin pasar horas en la cocina.",
-        minutosLectura = 4,
-        fecha = "5 ago"
+    Article(
+        author = "Mateo Ruiz",
+        title = "Tres desayunos fáciles para empezar el día",
+        excerpt = "Ideas rápidas y sencillas para preparar algo rico sin pasar horas en la cocina.",
+        readingMinutes = 4,
+        date = "5 ago",
+        isAuthorFollowed = false,
+        isFeatured = true
     ),
-    Articulo(
-        autor = "Valeria López",
-        titulo = "Cómo mejorar una hamburguesa hecha en casa",
-        extracto = "Ingredientes simples y algunos trucos para conseguir mucho más sabor.",
-        minutosLectura = 6,
-        fecha = "1 ago"
+    Article(
+        author = "Valeria López",
+        title = "Cómo mejorar una hamburguesa hecha en casa",
+        excerpt = "Ingredientes simples y algunos trucos para conseguir mucho más sabor.",
+        readingMinutes = 6,
+        date = "1 ago",
+        isAuthorFollowed = true,
+        isFeatured = true
     )
 )

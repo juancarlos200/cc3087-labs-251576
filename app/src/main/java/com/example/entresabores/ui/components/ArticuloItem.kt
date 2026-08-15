@@ -12,11 +12,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.entresabores.model.Articulo
+import com.example.entresabores.model.Article
 
 @Composable
 fun ArticuloItem(
-    articulo: Articulo,
+    article: Article,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -24,13 +24,11 @@ fun ArticuloItem(
             .fillMaxWidth()
             .padding(16.dp)
     ) {
-
         Column(
             modifier = Modifier
                 .weight(1f)
                 .padding(end = 16.dp)
         ) {
-
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -44,7 +42,7 @@ fun ArticuloItem(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 Text(
-                    text = articulo.autor,
+                    text = article.author,
                     fontSize = 12.sp
                 )
             }
@@ -52,7 +50,7 @@ fun ArticuloItem(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = articulo.titulo,
+                text = article.title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF242424)
@@ -61,7 +59,7 @@ fun ArticuloItem(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = articulo.extracto,
+                text = article.excerpt,
                 fontSize = 14.sp,
                 color = Color.Gray
             )
@@ -70,13 +68,13 @@ fun ArticuloItem(
 
             Row {
                 Text(
-                    text = "${articulo.minutosLectura} min de lectura",
+                    text = "${article.readingMinutes} min de lectura",
                     fontSize = 12.sp,
                     color = Color.Gray
                 )
 
                 Text(
-                    text = " · ${articulo.fecha}",
+                    text = " · ${article.date}",
                     fontSize = 12.sp,
                     color = Color.Gray
                 )

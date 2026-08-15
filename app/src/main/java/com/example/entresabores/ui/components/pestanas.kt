@@ -1,5 +1,6 @@
 package com.example.entresabores.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,6 +12,8 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun Pestanas(
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -19,23 +22,26 @@ fun Pestanas(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        Text(
-            text = "Para ti",
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF242424)
-        )
+        val tabs = listOf("Para ti", "Siguiendo", "Destacados")
 
-        Text(
-            text = "Recetas",
-            fontSize = 14.sp,
-            color = Color.Gray
-        )
-
-        Text(
-            text = "Consejos",
-            fontSize = 14.sp,
-            color = Color.Gray
-        )
+        tabs.forEach { tab ->
+            Text(
+                text = tab,
+                fontSize = 14.sp,
+                fontWeight = if (selectedTab == tab) {
+                    FontWeight.Bold
+                } else {
+                    FontWeight.Normal
+                },
+                color = if (selectedTab == tab) {
+                    Color(0xFF242424)
+                } else {
+                    Color.Gray
+                },
+                modifier = Modifier.clickable {
+                    onTabSelected(tab)
+                }
+            )
+        }
     }
 }
