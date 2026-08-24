@@ -14,13 +14,17 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.entresabores.data.articleList
+import com.example.entresabores.model.Article
 import com.example.entresabores.ui.components.ArticuloItem
 import com.example.entresabores.ui.components.BarraSuperior
 import com.example.entresabores.ui.components.Pestanas
@@ -34,12 +38,9 @@ fun FeedScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var showShortReadsOnly by rememberSaveable { mutableStateOf(false) }
     var selectedTab by rememberSaveable { mutableStateOf("Para ti") }
-
-    // Prueba A: variable local ordinaria
     var applauseCount by rememberSaveable { mutableStateOf(0) }
 
     val visibleArticles = articleList.filter { article ->
-
         val matchesSearch =
             article.title.contains(searchQuery, ignoreCase = true) ||
                     article.author.contains(searchQuery, ignoreCase = true)
@@ -56,6 +57,33 @@ fun FeedScreen(
         matchesSearch && matchesShortReads && matchesTab
     }
 
+    FeedContent(
+        visibleArticles = visibleArticles,
+        searchQuery = searchQuery,
+        onSearchQueryChange = { searchQuery = it },
+        showShortReadsOnly = showShortReadsOnly,
+        onShortReadsOnlyChange = { showShortReadsOnly = it },
+        selectedTab = selectedTab,
+        onTabSelected = { selectedTab = it },
+        applauseCount = applauseCount,
+        onApplaud = { applauseCount++ },
+        modifier = modifier
+    )
+}
+
+@Composable
+fun FeedContent(
+    visibleArticles: List<Article>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    showShortReadsOnly: Boolean,
+    onShortReadsOnlyChange: (Boolean) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val resultCount = visibleArticles.size
 
     Column(
@@ -65,14 +93,14 @@ fun FeedScreen(
 
         Pestanas(
             selectedTab = selectedTab,
-            onTabSelected = { selectedTab = it }
+            onTabSelected = onTabSelected
         )
 
         Separador()
 
         OutlinedTextField(
             value = searchQuery,
-            onValueChange = { searchQuery = it },
+            onValueChange = onSearchQueryChange,
             label = {
                 Text("Buscar por título o autor")
             },
@@ -93,9 +121,7 @@ fun FeedScreen(
             ) {
                 Switch(
                     checked = showShortReadsOnly,
-                    onCheckedChange = {
-                        showShortReadsOnly = it
-                    }
+                    onCheckedChange = onShortReadsOnlyChange
                 )
 
                 Text(
@@ -114,9 +140,7 @@ fun FeedScreen(
         }
 
         TextButton(
-            onClick = {
-                applauseCount++
-            },
+            onClick = onApplaud,
             modifier = Modifier.padding(horizontal = 8.dp)
         ) {
             Text("Aplaudir · $applauseCount")
@@ -140,10 +164,38 @@ fun FeedScreen(
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Feed con resultados")
 @Composable
-fun FeedScreenPreview() {
+fun FeedContentWithResultsPreview() {
     EntreSaboresTheme {
-        FeedScreen()
+        FeedContent(
+            visibleArticles = articleList,
+            searchQuery = "pasta",
+            onSearchQueryChange = {},
+            showShortReadsOnly = false,
+            onShortReadsOnlyChange = {},
+            selectedTab = "Para ti",
+            onTabSelected = {},
+            applauseCount = 3,
+            onApplaud = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Feed sin resultados")
+@Composable
+fun FeedContentEmptyPreview() {
+    EntreSaboresTheme {
+        FeedContent(
+            visibleArticles = emptyList(),
+            searchQuery = "sin coincidencias",
+            onSearchQueryChange = {},
+            showShortReadsOnly = false,
+            onShortReadsOnlyChange = {},
+            selectedTab = "Para ti",
+            onTabSelected = {},
+            applauseCount = 0,
+            onApplaud = {}
+        )
     }
 }
